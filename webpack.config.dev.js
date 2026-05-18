@@ -4,6 +4,7 @@ import HtmlWebpackPlugin from "html-webpack-plugin"
 import MiniCssExtractPlugin from "mini-css-extract-plugin"
 import CopyWebpackPlugin from "copy-webpack-plugin"
 import Dotenv from "dotenv-webpack"
+import { BundleAnalyzerPlugin } from "webpack-bundle-analyzer";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,9 +14,10 @@ export default {
     output: {
         filename: "[name].[contenthash].js",
         path: path.resolve(__dirname, "dist"),
-        assetModuleFilename: "assets/img/[name].[hash][ext][query]" // Unificado bajo assets/img/ en desarrollo también
+        assetModuleFilename: "assets/img/[name].[hash][ext][query]"
     },
     mode: "development",
+    devtool: "source-map",
     resolve: {
         extensions: [".js"],
         alias: {
@@ -65,6 +67,14 @@ export default {
                 }
             ]
         }),
-        new Dotenv()
-    ]
+        new Dotenv(),
+        new BundleAnalyzerPlugin()
+    ],
+    devServer: {
+        static: path.join(__dirname, "dist"),
+        compress: true,
+        port: 3000,
+        historyApiFallback: true,
+        open: true
+    }
 }
